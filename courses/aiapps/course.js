@@ -3,11 +3,11 @@
    Made with Course Forge 0.2.0 to Content Pack Spec v0.3.1. 3 modules, no revision countdown, 10 reader chapters. */
 self.COURSE = {
   id: 'aiapps',                 // progress kept under 'xrf.aiapps.progress.v1'. Never changes once live.
-  version: '0.1.0',
+  version: '1.0.0',
   name: 'Building Apps with AI',
   shortName: 'AI Builds',
   tagline: 'A repeatable system for building working apps with AI, with no coding needed',
-  listed: false,                // for review: FORGE GO-LIVE sets this to true
+  listed: true,                 // live since 8 December 2026 (FORGE GO-LIVE)
 
   passMark: 0.85,
   examLength: 15,

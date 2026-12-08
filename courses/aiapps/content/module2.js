@@ -65,7 +65,6 @@ window.COURSE_MODULES.push({
     ] }
   ],
   diagrams: [
-    // CHECK: drawing of the session loop (reader Figure 1); step order taken from the source diagram.
     { u: 2, title: 'The session loop',
       hint: 'Label the five steps of a session. The loop runs clockwise from start.',
       svg: '<rect x="12" y="30" width="90" height="38" rx="4" class="shape"/><rect x="125" y="30" width="90" height="38" rx="4" class="shape"/>' +
