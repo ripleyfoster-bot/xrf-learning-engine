@@ -218,7 +218,7 @@ self.COURSE_WHY = {
   'm3.q33': ['A false balance, an out-of-date microcomposite and ignoring its context are the failures. The day VWAP is the correct first target.', 'Micro Flow'],
   'm3.q34': ['Management is exactly as in VWAP Flow: the day VWAP first, then the other side of the day value area.', 'Micro Flow'],
   'm3.q35': ['The two never conflict. When no microcomposite is in play, VWAP Flow is used.', 'Micro Flow'],
-  'm3.q36': ['It usually lasts days to weeks, sometimes only two days, and rarely months.', 'Micro Flow'],
+  'm3.q36': ['A microcomposite usually lasts days to weeks. It rarely lasts months, and sometimes only two days.', 'Micro Flow'],
   'm3.q37': ['LVNs are for entries and HVNs for targets. The roles never swap.', 'Node Line'],
   'm3.q38': ['Popular prices attract price and it spends a lot of time there, so an entry inside one gets chopped.', 'Node Line'],
   'm3.q39': ['The composite needs years of daily bars from a significant turning point, covering all prices, kept up to date. Short data and the day\'s profile break the edge.', 'Node Line'],

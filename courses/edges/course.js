@@ -4,7 +4,7 @@
    Made with Course Forge 0.2.0 to Content Pack Spec v0.4. 4 modules, 7-day revision countdown, Why reasons, 20 reader chapters linked to units. */
 self.COURSE = {
   id: 'edges',                  // progress kept under 'xrf.edges.progress.v1'. Never changes once live.
-  version: '0.1.0',
+  version: '0.1.1',
   name: 'Volume Profile Edges',
   shortName: 'VP Edges',
   tagline: 'Six day-trading edges, learned in depth',
