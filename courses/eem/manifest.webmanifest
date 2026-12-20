@@ -1,0 +1,14 @@
+{
+  "name": "EEM Level 3 Revision",
+  "short_name": "EEM L3",
+  "description": "Revision for the Level 3 Award in Energy Efficiency Measures for Older and Traditional Buildings.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef3ef",
+  "theme_color": "#1e5a3c",
+  "icons": [
+    { "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
