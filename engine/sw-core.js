@@ -22,7 +22,10 @@ var FILES = ['./', 'index.html', 'course.js', 'manifest.webmanifest', 'brand/ico
   .concat(C.brand && C.brand.bg ? [C.brand.bg] : []);
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
+  // engine 1.8.1: cache 'reload' skips the browser's own store (GitHub Pages lets it reuse files for 10 minutes),
+  // so a new version never locks in old copies
+  var fresh = FILES.map(function (f) { return new Request(f, { cache: 'reload' }); });
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(fresh); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener('activate', function (e) {
   // only clear this course's old caches: other courses on the same site keep theirs
@@ -49,7 +52,7 @@ self.addEventListener('fetch', function (e) {
   // A miss is fetched and stored, so offline use recovers if another app on this address cleared the cache.
   e.respondWith(caches.open(CACHE).then(function (c) {
     return c.match(e.request, { ignoreSearch: true }).then(function (hit) {
-      return hit || fetch(e.request).then(function (r) { if (r.ok) c.put(e.request, r.clone()); return r; });
+      return hit || fetch(new Request(e.request.url, { cache: 'no-cache' })).then(function (r) { if (r.ok) c.put(e.request, r.clone()); return r; });
     });
   }));
 });

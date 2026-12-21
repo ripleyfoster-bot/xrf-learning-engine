@@ -372,7 +372,8 @@
           });
           return h('div', { class: 'gap' }, h('p', null, h('b', null, 'Read-aloud voice'), ' (best first; your choice is saved on this device)'), sl,
             h('p', { class: 'hint' }, 'English voices this device offers the app: ' + vs.length + '. Device default lets the device pick; on iPhone it may use the voice ticked in Settings, Accessibility, Spoken Content, Voices, English (UK).'),
-            h('p', { class: 'hint' }, 'On iPhone, Personal Voice and Siri voices are not offered to web apps, downloaded voices may not be passed through (it depends on the iOS version), and locking the phone stops read aloud.'));
+            h('p', { class: 'hint' }, 'On iPhone, Personal Voice and Siri voices are not offered to web apps, downloaded voices may not be passed through (it depends on the iOS version), and locking the phone stops read aloud.'),
+            h('p', { class: 'hint' }, 'No sound? On iPhone, turn off Silent mode: it mutes read aloud here even though other apps still play. On Android, turn up the media volume. The full list is in How to use this app.'));
         })() : null,
         SAY.ok ? (function () { var tb = btn('🔊 Test the voice', '', function () { say('Read aloud is working. This is the voice the app will use for questions.', tb); }); return tb; })() : null,
         h('p', null, SAY.ok ? 'Read aloud: tap the speaker at the top of any question or result to hear it, and tap again to stop. It uses this device\'s own voice' + (SAY.voice ? ' (' + SAY.voice.name + ')' : S.voice === DEFAULT_VOICE ? ' (device default)' : '') + ' and works offline.' : 'Read aloud: this browser has no built-in voice, so the speaker button is hidden.')),
@@ -810,8 +811,15 @@
         RV ? 'Final week: start the ' + ND + '-day countdown, one paper a day, with Train me on whatever each paper shows up.' : null,
         RV && MOCKDAY ? 'Day ' + MOCKDAY.n + ': the full mock. You are ready for the real exam when your mocks are at ' + target + ' or above.' : null,
         'Short and often beats long and rare: a little every day keeps more in your memory than one long session a week.'])),
+      SAY.ok ? sec('Read aloud makes no sound?', false, h('ol', null, [
+        'iPhone: turn off Silent mode. This is the most common cause. Use the Action button or the ring/silent switch on the side, or tap the bell in Control Centre. Silent mode mutes read aloud in this app even though other apps still play sound.',
+        'Turn the volume up while it is reading. On Android, make sure it is the media volume that goes up, not the ringer.',
+        'Check that Bluetooth headphones or a car are not still connected.',
+        'Close the app fully and open it again.',
+        'Check that a voice is installed. iPhone: Settings, Accessibility, Spoken Content, Voices, English. Android: Settings, Accessibility, Text-to-speech output (the name and place vary by maker).'
+      ].map(function (t) { return h('li', null, t); }))) : null,
       sec('Settings and your data', false, UL([
-        SAY.ok ? 'Read-aloud voice: choose it in About. On iPhone read aloud is silent when the phone is on Silent.' : null,
+        SAY.ok ? 'Read-aloud voice: choose it in About.' : null,
         'Save and import: in About. Save a file before changing phones, then import it on the new one.',
         'Change my details: update your name, company or exam date in About.'])),
       btn(first ? 'Got it, take me to the course' : 'Done', 'primary', back),
@@ -1580,9 +1588,17 @@
   function rdFigure(b, onDescribe) {
     var media;
     if (b.fig === 'table') {
-      media = h('div', { class: 'rtablewrap' }, h('table', { class: 'rtable' },
+      var wrap = h('div', { class: 'rtablewrap' }, h('table', { class: 'rtable' },
         b.head ? h('thead', null, h('tr', null, b.head.map(function (x) { return h('th', { scope: 'col' }, x); }))) : null,
         h('tbody', null, (b.rows || []).map(function (row) { return h('tr', null, row.map(function (x) { return h('td', null, x); })); }))));
+      // engine 1.8.1: say so when the table is wider than its box (checked again when the phone is turned)
+      var hint = h('p', { class: 'rthint', hidden: true }, 'Slide the table sideways to see more →');
+      if (window.ResizeObserver) new ResizeObserver(function () {
+        var wide = wrap.scrollWidth > wrap.clientWidth + 1;
+        hint.hidden = !wide;
+        if (wide) wrap.setAttribute('tabindex', '0'); else wrap.removeAttribute('tabindex');
+      }).observe(wrap);
+      media = h('div', null, hint, wrap);
     } else if (b.svg) {
       media = h('div', { class: 'rmedia', role: 'img', 'aria-label': b.alt || b.cap || 'Figure', html: b.svg });
     } else {
