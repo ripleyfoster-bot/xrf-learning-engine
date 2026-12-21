@@ -5,7 +5,7 @@
    Made with Course Forge 0.2.0 to Content Pack Spec v0.4. 3 modules, 7-day revision countdown, Why reasons, 24 reader chapters. */
 self.COURSE = {
   id: 'eem',                    // progress kept under 'xrf.eem.progress.v1'. Never changes once live.
-  version: '0.1.0',
+  version: '0.1.1',
   name: 'EEM Level 3 Revision',
   shortName: 'EEM L3',
   tagline: 'Revision for the Level 3 Award in Energy Efficiency Measures for Older and Traditional Buildings',
